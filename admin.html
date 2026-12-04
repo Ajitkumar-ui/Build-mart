@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}<h1>Admin dashboard</h1><h2>Add construction material</h2><div class="form-card wide"><form method="post" action="{{url_for('add_product')}}" class="gridform">
+<label>Material name<input name="name" required></label><label>Category<input name="category" placeholder="Cement / Steel / Sand / Bricks" required></label>
+<label>Brand<input name="brand" required></label><label>Supplier<input name="supplier" required></label>
+<label>Price (₹)<input type="number" name="price" step="0.01" min="0.01" required></label><label>Unit<input name="unit" placeholder="50 kg bag / kg / piece" required></label>
+<label class="full">Description<input name="description"></label><button class="btn">Add material</button></form></div>
+<h2>Manage materials</h2><div class="table-wrap"><table><tr><th>Material</th><th>Brand</th><th>Supplier</th><th>Price</th><th>Action</th></tr>
+{% for p in products %}<tr><td>{{p.name}}</td><td>{{p.brand}}</td><td>{{p.supplier}}</td><td>₹{{p.price}} / {{p.unit}}</td><td><form method="post" action="{{url_for('delete_product',product_id=p.id)}}"><button class="btn danger small">Delete</button></form></td></tr>{% endfor %}</table></div>
+<h2>Customer orders</h2><div class="table-wrap"><table><tr><th>Order</th><th>Customer</th><th>Material</th><th>Quantity</th><th>Total</th><th>Delivery status</th><th>Update</th></tr>
+{% for o in orders %}<tr><td>#{{o.id}}</td><td>{{o.customer}}</td><td>{{o.material}}</td><td>{{o.quantity}}</td><td>₹{{o.total}}</td><td>{{o.status}}</td><td><form method="post" action="{{url_for('update_status',order_id=o.id)}}" class="inlineform"><select name="status">{% for s in ['Booked','Confirmed','Out for delivery','Delivered','Cancelled'] %}<option {% if o.status==s %}selected{% endif %}>{{s}}</option>{% endfor %}</select><button class="btn small">Save</button></form></td></tr>{% else %}<tr><td colspan="7">No orders yet.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<div class="form-card"><h1>Book material</h1><h2>{{product.name}} — {{product.brand}}</h2><p>{{product.supplier}}</p><p class="price">₹{{"%.2f"|format(product.price)}} / {{product.unit}}</p>
+<form method="post"><label>Quantity</label><input type="number" name="quantity" min="1" value="1" required><label>Delivery address</label><textarea name="address" rows="3" required placeholder="Enter full delivery address"></textarea><button class="btn">Place booking</button></form></div>{% endblock %}

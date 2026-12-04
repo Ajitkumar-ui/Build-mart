@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div><p class="eyebrow">SMART MATERIAL SOURCING</p><h1>Build better.<br>Compare smarter.</h1>
+<p>Compare construction material prices, book from suppliers and track delivery in one place.</p><a class="btn" href="{{url_for('compare')}}">Compare materials</a></div>
+<div class="hero-art">🏗️<div>Materials · Suppliers · Delivery</div></div></section>
+<h2>Available construction materials</h2><div class="cards">{% for p in products %}
+<article class="card"><div class="emoji">{% if p.category=='Cement' %}🧱{% elif p.category=='Steel' %}🏗️{% elif p.category=='Sand' %}⛰️{% else %}🧱{% endif %}</div>
+<h3>{{p.name}} — {{p.brand}}</h3><p class="muted">{{p.supplier}} · {{p.category}}</p><p class="price">₹{{"%.2f"|format(p.price)}} <small>/ {{p.unit}}</small></p>
+<p>{{p.description}}</p><a class="btn small" href="{{url_for('book',product_id=p.id)}}">Book now</a></article>
+{% endfor %}</div>{% endblock %}

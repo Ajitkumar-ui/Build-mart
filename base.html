@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuildCompare</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><nav><a class="brand" href="{{ url_for('index') }}">BuildCompare</a><div>
+<a href="{{ url_for('index') }}">Home</a><a href="{{ url_for('compare') }}">Compare</a>
+{% if session.get('user_id') %}<a href="{{ url_for('my_orders') }}">My Orders</a>
+{% if session.get('role')=='admin' %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+<a href="{{ url_for('logout') }}">Logout ({{session.get('name')}})</a>
+{% else %}<a href="{{ url_for('login') }}">Login</a><a href="{{ url_for('register') }}">Register</a>{% endif %}
+</div></nav><main>
+{% with messages = get_flashed_messages() %}{% if messages %}{% for message in messages %}<div class="flash">{{message}}</div>{% endfor %}{% endif %}{% endwith %}
+{% block content %}{% endblock %}</main><footer>BuildCompare · Academic mini-project demonstration</footer></body></html>
